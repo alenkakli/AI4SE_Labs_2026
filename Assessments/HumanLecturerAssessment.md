@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: I very much appreciate the follow-up parts of the discussion - trying to tackle architectures' weaknesses is a thoughtful approach
+
+## Task 2
+- Awarded: 1.5b
+- Commentary: your ADR nicely communicates the decision and its rationale; it jumps outside scope by proposing API endpoints, some flows and other details, which may be okay if we accept them as example implementation that can be used to critically evaluate the decisions made
+
+## Task 3
+- Awarded: 2b
+- Commentary: it is nice that you perceived quality and time improvement with the skill; the shortcomings can be addressed by refining the skill; the skill nicely dictate the procedure; expected output is a nice touch, it partly serves as a quality gate; I believe there are no hard-coded specifics of this problem instance (e.g. client-server-architecture-related recommendations), which is great; supplementary materials such as the ADT template are best placed in a folder next to SKILL.md; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
