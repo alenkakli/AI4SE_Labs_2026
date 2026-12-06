@@ -1,0 +1,80 @@
+{
+  "task": "Week 09 - Large Repository, Task 1",
+  "token_measurement": {
+    "tokenizer": "tiktoken cl100k_base",
+    "input_scope": "Raw HTML question cell from questions.csv; excludes system instructions and repository context.",
+    "output_scope": "Answer text only; excludes evidence references and JSON metadata."
+  },
+  "inference_time_measurement": {
+    "unit": "milliseconds",
+    "status": "unavailable",
+    "reason": "The assistant runtime does not expose per-question model inference timing."
+  },
+  "questions": [
+    {
+      "id": 1,
+      "summary": "Spring autowiring in the embedded console provider",
+      "answer": "HeraldServlet reflectively constructs the provider with Class.forName(...).newInstance(), so Spring never creates DragonRoost and its @Autowired field remains null. Make the servlet obtain the provider/DragonRider from the Spring ApplicationContext (or change to DragonRiderServlet, whose implementation explicitly calls a provider's static getInstance()). If you must keep HeraldServlet, update its initialization or give its no-arg provider a proper Spring-context lookup; component-scanning alone cannot inject into an object created with new. Ensure the DragonRider bean itself is in that context.",
+      "tokens": {
+        "question_input": 642,
+        "answer_output": 111,
+        "question_plus_answer": 753
+      },
+      "inference_time_ms": null,
+      "inference_time_status": "unavailable",
+      "evidence": [
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java:118-120",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java:147"
+      ]
+    },
+    {
+      "id": 2,
+      "summary": "Feature state per application",
+      "answer": "TreasuryLedger stores a single feature row keyed by FEAT_UID and has no application key, so all apps sharing that store necessarily share the same enabled state. Isolate each app's state with separate DragonRider stores/tables or schemas; JdbcQueryBuilder supports table prefixes/suffixes and a schema, allowing each app to use its own table set. Alternatively, implement a custom store/key that includes application ID and scope reads and writes by that ID. Do not use feature groups as app isolation: group enable/disable updates all features in the group.",
+      "tokens": {
+        "question_input": 114,
+        "answer_output": 112,
+        "question_plus_answer": 226
+      },
+      "inference_time_ms": null,
+      "inference_time_status": "unavailable",
+      "evidence": [
+        "dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java:55-92,163-173",
+        "dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java:403-412"
+      ]
+    },
+    {
+      "id": 3,
+      "summary": "Overriding console table styles",
+      "answer": "The packaged console styles are resources in dragon-rider-web (including static/css/style.css); the embedded HeraldServlet instead serves the fixed dragonrider-embedded.css via ?rsc=css. Put an override stylesheet in your application and load it after DRAGONRIDER's CSS, then target the table/container with appropriate width/overflow rules. The embedded renderer shown has no custom-CSS hook, and although DragonRiderServlet reads a customCSS init parameter, this source does not consume that value in its templates. For either console, use an app-owned template/integration or a small maintained fork/override rather than editing the Maven-cache JAR; IDE choice does not affect the dependency's resources.",
+      "tokens": {
+        "question_input": 68,
+        "answer_output": 141,
+        "question_plus_answer": 209
+      },
+      "inference_time_ms": null,
+      "inference_time_status": "unavailable",
+      "evidence": [
+        "dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java:263-269,586-589",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java:166-169"
+      ]
+    },
+    {
+      "id": 4,
+      "summary": "MySQL schema creation",
+      "answer": "autoCreate(true) means auto-create missing feature definitions; it does not create database tables. After assigning the JDBC stores, call dragonrider.createSchema() before returning the bean (or invoke each store's createSchema); DragonRider delegates this to its feature, property, and event stores. Also verify the configured spring.dragon-rider.datasource.url resolves to the intended MySQL database and that its user can CREATE tables; the shown driverClass value is not used to configure MysqlDataSource. BadSqlGrammarException alone is insufficient to identify a SQL dialect/permission issue: inspect its nested SQLException and the exact generated SQL/SQLState if creation still fails.",
+      "tokens": {
+        "question_input": 544,
+        "answer_output": 131,
+        "question_plus_answer": 675
+      },
+      "inference_time_ms": null,
+      "inference_time_status": "unavailable",
+      "evidence": [
+        "dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java:521-529,772-784",
+        "dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java:403-412"
+      ]
+    }
+  ]
+}

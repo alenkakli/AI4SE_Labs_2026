@@ -1,0 +1,89 @@
+{
+  "task": "Week 09 - Large Repository, Task 4",
+  "source": "questions.csv",
+  "token_measurement": {
+    "tokenizer": "tiktoken cl100k_base",
+    "question_input_scope": "Raw CSV question cell, including trailing whitespace; excludes CSV quoting.",
+    "answer_output_scope": "Answer text only; excludes commands, evidence, and JSON metadata."
+  },
+  "inference_time_measurement": {
+    "unit": "milliseconds",
+    "status": "unavailable_per_question",
+    "reason": "Runtime telemetry does not isolate inference duration by question. Grep command elapsed time is recorded separately and is not presented as inference time."
+  },
+  "questions": [
+    {
+      "id": 1,
+      "summary": "Why RuneProvider autowiring is null",
+      "answer": "HeraldServlet loads the configured RuneProvider class with Class.forName(...) and creates it via Class.newInstance(). That instance is outside Spring, so @Autowired is not processed and dragonrider remains null. Have the servlet obtain a Spring-managed DragonRoost bean from the web application context, with DragonRider registered in that same context, or change the integration so Spring creates the provider. Component scanning alone cannot inject into an instance constructed this way.",
+      "grep_command": "rg -n -e 'Class\\.forName|newInstance|RuneProvider' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-web\\src\\main\\java\\org\\dragonrider\\web\\embedded\\HeraldServlet.java' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-web\\src\\main\\java\\org\\dragonrider\\web\\DragonRiderServlet.java'",
+      "grep_elapsed_ms": 26.815,
+      "tokens": {
+        "question_input": 642,
+        "answer_output": 89,
+        "question_plus_answer": 731
+      },
+      "inference_time_ms": null,
+      "inference_time_status": "not_available_per_question",
+      "evidence": [
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java:118-120"
+      ]
+    },
+    {
+      "id": 2,
+      "summary": "Feature state per application",
+      "answer": "TreasuryLedger stores feature state in shared JDBC tables with rows keyed by FEAT_UID; the schema has no application or environment dimension. Applications sharing the same store tables therefore share feature state. Give each application/environment its own schema or table set (JdbcQueryBuilder supports prefixes, suffixes, and a schema), or implement a custom store whose keys and queries include application and environment. Feature groups are not application isolation; group operations affect all features in that group.",
+      "grep_command": "rg -n -e 'FEAT_UID|tablePrefix|tableSuffix|dbSchema|enableGroup|disableGroup' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-core\\src\\main\\java\\org\\dragonrider\\store\\JdbcQueryBuilder.java' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-store-willow-ledger\\src\\main\\java\\org\\dragonrider\\willowledger\\store\\TreasuryLedger.java'",
+      "grep_elapsed_ms": 25.526,
+      "tokens": {
+        "question_input": 114,
+        "answer_output": 93,
+        "question_plus_answer": 207
+      },
+      "inference_time_ms": null,
+      "inference_time_status": "not_available_per_question",
+      "evidence": [
+        "dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java:55-104,167-173",
+        "dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java:282-301"
+      ]
+    },
+    {
+      "id": 3,
+      "summary": "Overriding console table styles",
+      "answer": "Do not edit the dependency in IntelliJ's Maven cache. The standard web console loads CSS resources under static/css, including style.css and dashboard.css. Add application-owned CSS after the defaults by customizing the view/template or renderer you control, then target the table or its wrapper. The embedded console serves bundled dragonrider-embedded.css; DragonRiderServlet reads a customCSS parameter, but the checked-in templates do not consume it, so that parameter alone is not an active override hook.",
+      "grep_command": "rg -n -e 'customCSS|dragonrider-embedded\\.css|static/css|style\\.css' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-web\\src\\main\\java' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-web\\src\\main\\resources\\views' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-web\\src\\main\\resources\\dragon-rider-template.html'",
+      "grep_elapsed_ms": 39.096,
+      "tokens": {
+        "question_input": 68,
+        "answer_output": 98,
+        "question_plus_answer": 166
+      },
+      "inference_time_ms": null,
+      "inference_time_status": "not_available_per_question",
+      "evidence": [
+        "dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html:21-25",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java:166-169",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java:588",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java:54"
+      ]
+    },
+    {
+      "id": 4,
+      "summary": "MySQL schema creation",
+      "answer": "autoCreate(true) configures automatic feature creation; it does not create database tables. DragonRider provides createSchema(), which calls schema creation on its configured feature, property, and event stores. Call it after assigning those stores, or initialize each store directly. If SQL still fails, inspect the nested SQLException, SQLState, generated SQL, database/schema selection, and CREATE permissions to identify the actual cause.",
+      "grep_command": "rg -n -e 'autoCreate\\(|createSchema\\(' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-core\\src\\main\\java\\org\\dragonrider\\DragonRider.java' 'Week_09_LargeRepository\\data\\dragon-rider\\dragon-rider-store-willow-ledger\\src\\main\\java\\org\\dragonrider\\willowledger\\store\\TreasuryLedger.java'",
+      "grep_elapsed_ms": 29.018,
+      "tokens": {
+        "question_input": 544,
+        "answer_output": 81,
+        "question_plus_answer": 625
+      },
+      "inference_time_ms": null,
+      "inference_time_status": "not_available_per_question",
+      "evidence": [
+        "dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java:527-540,772-783",
+        "dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java:403"
+      ]
+    }
+  ]
+}

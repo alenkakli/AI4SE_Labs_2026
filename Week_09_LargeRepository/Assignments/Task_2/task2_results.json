@@ -1,0 +1,84 @@
+{
+  "task": "Week 09 - Large Repository, Task 2",
+  "revision": "Revised answers following user feedback.",
+  "measurement": {
+    "tokenizer": "tiktoken cl100k_base",
+    "question_input_scope": "Raw HTML question cell from questions.csv.",
+    "answer_output_scope": "Answer text only; evidence references and JSON metadata are excluded.",
+    "inference_time_unit": "milliseconds",
+    "inference_time_scope": "One shared assistant inference response generated the four answers together; its measured duration is shared by all four entries, not four independent request latencies.",
+    "inference_time_ms": 36600,
+    "time_to_first_token_ms": 4893.2783,
+    "model": "gpt-6-luna",
+    "runtime_input_tokens": 91941,
+    "runtime_output_tokens": 5080,
+    "runtime_metric_source": "Local assistant_usage_events for the model request that generated this answer batch; runtime token counts include conversation context and tool-call formatting."
+  },
+  "questions": [
+    {
+      "id": 1,
+      "summary": "Why RuneProvider autowiring is null",
+      "answer": "The null is caused by object creation, not the XML mapping: HeraldServlet.init() loads the configured class and calls Class.newInstance(). That creates DragonRoost outside Spring, so @Component scanning and @Autowired never apply to that instance. Make HeraldServlet retrieve the managed provider from the web application context, e.g. WebApplicationContextUtils.getRequiredWebApplicationContext(getServletContext()).getBean(DragonRoost.class), and make sure DragonRider is a bean in that same context. Or use DragonRiderServlet, but it is a different servlet path: its initializer expects a public static getInstance() on the provider. Merely adding @Component or <context:component-scan> will not fix the manually constructed instance; <load-on-startup> only controls initialization timing.",
+      "tokens": {
+        "question_input": 642,
+        "answer_output": 154,
+        "question_plus_answer": 796
+      },
+      "inference_time_ms": 36600,
+      "inference_time_scope": "shared_batch",
+      "evidence": [
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java:118-120",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java:147"
+      ]
+    },
+    {
+      "id": 2,
+      "summary": "Isolating feature state by application",
+      "answer": "The JDBC store has no application scope: a feature row is keyed by FEAT_UID, so every app reading the same TreasuryLedger tables sees the same TestFeature value. For independent app settings, keep the same feature ID but give each app its own table set or database schema. JdbcQueryBuilder supports per-store table prefix/suffix and schema; configure a separate builder for each app/environment and inject it into the stores (including property/audit stores if they also need isolation). For example, use a suffix such as _APP1_DEV for App1 and _APP2_DEV for App2. If you need one shared table instead, implement a store with application/environment columns and include that scope in every read, update, and key. GROUPNAME is not an app scope; group operations toggle all features in the group.",
+      "tokens": {
+        "question_input": 114,
+        "answer_output": 165,
+        "question_plus_answer": 279
+      },
+      "inference_time_ms": 36600,
+      "inference_time_scope": "shared_batch",
+      "evidence": [
+        "dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java:55-92,163-173",
+        "dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java:403-412"
+      ]
+    },
+    {
+      "id": 3,
+      "summary": "Adding CSS overrides for the console table",
+      "answer": "Do not edit the dependency in IntelliJ's Maven cache; those changes are local and overwritten on dependency refresh. The standard web console links CSS packaged under dragon-rider-web/src/main/resources/static/css, including style.css. Put an app-owned override CSS file after those links in a template you control, inspect the table's actual selector in browser DevTools, then fix its width/overflow (often the wrapper needs max-width:100% and overflow-x:auto). The embedded HeraldServlet is different: ConsoleRenderer serves its bundled dragonrider-embedded.css for ?rsc=css and has no override parameter. DragonRiderServlet reads a customCSS init parameter but the checked-in templates do not use that attribute, so it is not a working plug-in override by itself. If you must use either built-in page unchanged, extend/replace its rendering or maintain a small fork that adds your stylesheet after the defaults.",
+      "tokens": {
+        "question_input": 68,
+        "answer_output": 182,
+        "question_plus_answer": 250
+      },
+      "inference_time_ms": 36600,
+      "inference_time_scope": "shared_batch",
+      "evidence": [
+        "dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html:20-25",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java:263-269,586-589",
+        "dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java:166-169"
+      ]
+    },
+    {
+      "id": 4,
+      "summary": "Diagnosing MySQL schema creation",
+      "answer": "autoCreate(true) is for creating a missing feature definition when code checks it; it does not create database tables. DragonRider has an explicit createSchema() method that delegates to the feature, property, and event stores. Call it after assigning the stores and before returning the Spring bean, e.g. dr.createSchema(); return dr. Confirm that spring.dragon-rider.datasource.url points to the intended database and that its credentials have CREATE TABLE permission; the shown driverClass property is read but never used, while the actual DataSource is MysqlDataSource. BadSqlGrammarException means the executed SQL failed, so capture its most-specific SQLException message, SQLState, and generated SQL before concluding the schema is missing. If the failure occurs inside createSchema(), check MySQL compatibility of that generated DDL and the schema/catalog selected by the JDBC URL.",
+      "tokens": {
+        "question_input": 544,
+        "answer_output": 168,
+        "question_plus_answer": 712
+      },
+      "inference_time_ms": 36600,
+      "inference_time_scope": "shared_batch",
+      "evidence": [
+        "dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java:521-529,772-784",
+        "dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java:403-412"
+      ]
+    }
+  ]
+}

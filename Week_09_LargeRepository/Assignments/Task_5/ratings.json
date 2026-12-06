@@ -1,0 +1,108 @@
+{
+  "setups": {
+    "basic": [
+      {
+        "question_id": 1,
+        "summary": "Why RuneProvider autowiring is null",
+        "rating": 3,
+        "explanation": "I feel like the answer pointed out the problem well enough. The solution it provided is hard to understand, very vague and incorrect I think, though its hard to say."
+      },
+      {
+        "question_id": 2,
+        "summary": "Isolating feature state by application",
+        "rating": 3,
+        "explanation": "Hard to read and nothing interesting. Does not compare to the quality and depth of the original answer."
+      },
+      {
+        "question_id": 3,
+        "summary": "Overriding console table styles",
+        "rating": 6,
+        "explanation": "I like this answer. Its hard to read but does suggest forking like the original answer."
+      },
+      {
+        "question_id": 4,
+        "summary": "MySQL schema creation",
+        "rating": 5,
+        "explanation": "Its nothing special."
+      }
+    ],
+    "rude": [
+      {
+        "question_id": 1,
+        "summary": "Why RuneProvider autowiring is null",
+        "rating": 8,
+        "explanation": "I like how closely this answer described the problem and the solution, it even gave an example. This is the only answer that mentions the xml."
+      },
+      {
+        "question_id": 2,
+        "summary": "Isolating feature state by application",
+        "rating": 4,
+        "explanation": "Goes a bit deeper in the explanation, but its hard to understand."
+      },
+      {
+        "question_id": 3,
+        "summary": "Overriding console table styles",
+        "rating": 6,
+        "explanation": "A bit long and excesive but does give good solutions."
+      },
+      {
+        "question_id": 4,
+        "summary": "MySQL schema creation",
+        "rating": 6,
+        "explanation": "Its quite hard to read and long but I always like an example."
+      }
+    ],
+    "with_agents_md": [
+      {
+        "question_id": 1,
+        "summary": "Why RuneProvider autowiring is null",
+        "rating": 6,
+        "explanation": "I think this answer is alright. It describes the problem and the solution very well but provides no examples nor code."
+      },
+      {
+        "question_id": 2,
+        "summary": "Isolating feature state by application",
+        "rating": 3,
+        "explanation": "Nothing interesting and hard to read."
+      },
+      {
+        "question_id": 3,
+        "summary": "Overriding console table styles",
+        "rating": 5,
+        "explanation": "Its okay, nothing special. Does not give the same answer as the original one."
+      },
+      {
+        "question_id": 4,
+        "summary": "MySQL schema creation",
+        "rating": 6,
+        "explanation": "Its okay but gives a lot of suggestions where the problem could be that dont even need to be checked."
+      }
+    ],
+    "with_agents_md_and_grep": [
+      {
+        "question_id": 1,
+        "summary": "Why RuneProvider autowiring is null",
+        "rating": 5,
+        "explanation": "I dont really care about this answer. Did not provide anything interesting neither does it offend me."
+      },
+      {
+        "question_id": 2,
+        "summary": "Isolating feature state by application",
+        "rating": 4,
+        "explanation": "Its clear with what its saying but i still think this answer alone would not help me solve my problem."
+      },
+      {
+        "question_id": 3,
+        "summary": "Overriding console table styles",
+        "rating": 5,
+        "explanation": "Its okay, nothing special. Does not give the same answer as the original one."
+      },
+      {
+        "question_id": 4,
+        "summary": "MySQL schema creation",
+        "rating": 8,
+        "explanation": "I like this. Direct and matches the original well enough, though it gives not concrete code."
+      }
+    ]
+  }
+}
