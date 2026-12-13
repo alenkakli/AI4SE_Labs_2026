@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: it is nice that you perceived quality and time improvement with the skill; the shortcomings can be addressed by refining the skill; the skill nicely dictate the procedure; expected output is a nice touch, it partly serves as a quality gate; I believe there are no hard-coded specifics of this problem instance (e.g. client-server-architecture-related recommendations), which is great; supplementary materials such as the ADT template are best placed in a folder next to SKILL.md; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 4b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice; success verification is a nice addition
+
+## Task 2
+- Awarded: 1b
+- Commentary: AST-aware chunking with line/character-based fallback is a very fitting choice here, well done; also cool that you enable also other files than just .py; there is a tradeoff when using whitelist of extensions - you might lose important files in a different repository, however, this also partially works as a safeguard - you know exactly what files you are processing and can set safety measurements accordingly 
+
+## Task 3
+- Awarded: 1b
+- Commentary: TF-IDF is an okay choice, but it would have been more interesting to try working with (at least a small) embedder model; same for storage - a vector database over simple data file
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice; nice touch about explicit configurability and responses to malformed queries
+
+## Task 5
+- Awarded: 1b
+- Commentary: great that the setup actually worked for the problem; some setups refused to complete tasks where the text in comments and relevant source contradicted each other
+
+## Bonus 1
+- Awarded: 0b
+- Commentary: nothing submitted
