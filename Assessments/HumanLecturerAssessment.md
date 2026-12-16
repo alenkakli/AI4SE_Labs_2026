@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 0b
 - Commentary: nothing submitted
+
+# Week 08 Dissecting
+- Awarded: 6b out of 5b
+- Commentary: task 1 - good choice; task 2 - did you also try invoking it?; task 3 - right, direct request in prompt also works (while /init prompt is usually more intricate, it is likely that LLMs had examples of /init prompts in their training data, so they know what to do even when the prompt is worded briefly); task 10 - that is very understandable, and very much okay to refuse to use AI for most tasks, my suggestion is that you use IDE-based harness like Copilot from time to time - if grasped right, you can have it do trivial, tedious tasks, while you focus on thinking and creativity of what to do - at the sime time I understand hesitation about this, as it can be a slippery slope - however, it is likely that your future workplace will require AI use to some degree, and perhaps this strategy might be reasonable compromise between both your preference and what the world is pushing right now
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 1b
